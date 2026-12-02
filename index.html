@@ -135,11 +135,11 @@
       </div>
 
       <!-- 응시 방식 선택 토글 -->
-      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
           <div class="flex items-center gap-2.5">
-            <span class="text-sm sm:text-base font-extrabold text-navy-900">🎯 응시 방식 선택</span>
-            <span id="env-mode-badge" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-navy-900 text-white">실제 음성 입력</span>
+            <span class="text-sm sm:text-base font-extrabold text-navy-900">🎛️ 응시 방식 선택</span>
+            <span id="env-mode-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-navy-900 text-white">실제 음성 입력</span>
           </div>
           <div class="inline-flex bg-slate-200/80 p-1 rounded-xl gap-1">
             <button type="button" id="btn-env-voice" onclick="setInputMode('voice')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition-all cursor-pointer touch-manipulation">
@@ -159,11 +159,11 @@
       </div>
 
       <!-- AI 정밀 채점 엔진 연결 (구글 계정 로그인 또는 API 키 설정) -->
-      <div class="mt-3.5 bg-blue-50/60 border border-blue-200 rounded-2xl p-3.5 sm:p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+      <div class="mt-4 bg-blue-50/60 border border-blue-200 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
           <div class="flex items-center gap-2.5">
             <span class="text-sm sm:text-base font-extrabold text-navy-900">🤖 Gemini AI 오디오·문법 정밀 채점 연결</span>
-            <span id="ai-engine-badge" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-700">기본 분석 모드 (미연결)</span>
+            <span id="ai-engine-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-700">기본 분석 모드 (미연결)</span>
           </div>
           <div class="inline-flex bg-white border border-blue-200 p-1 rounded-xl gap-1">
             <button type="button" id="btn-auth-tab-google" onclick="switchAiAuthTab('google')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-white shadow-sm text-center transition-colors cursor-pointer">
@@ -178,7 +178,7 @@
         <!-- 상단 응시 방식 선택과 동일한 흰색 내부 박스 디자인 적용 -->
         <div class="bg-white border border-blue-200/80 rounded-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
           <!-- 탭 1 (기본): 각자 구글 아이디 원클릭 로그인 -->
-          <div id="ai-auth-panel-google" class="space-y-1.5">
+          <div id="ai-auth-panel-google" class="space-y-2">
             <div>
               <div class="font-bold text-navy-900 mb-2">🔐 Google 계정 원클릭 연동 (권장)</div>
               <p class="text-slate-600">
@@ -200,7 +200,7 @@
             </div>
 
             <!-- 로그인 완료 상태 표시 바 -->
-            <div id="google-user-connected-bar" class="hidden min-h-[44px] flex flex-wrap items-center justify-between gap-2 bg-emerald-50/60 border border-emerald-200 rounded-xl px-3.5 py-1.5">
+            <div id="google-user-connected-bar" class="hidden min-h-[44px] flex flex-wrap items-center justify-between gap-2 bg-emerald-50/60 border border-emerald-200 rounded-xl px-3.5 py-2">
               <div class="flex items-center gap-2.5 min-w-0">
                 <img id="google-user-avatar" src="" alt="프로필" class="w-7 h-7 rounded-full border border-slate-200 shrink-0 hidden" />
                 <div class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0" id="google-user-initial">G</div>
@@ -223,7 +223,7 @@
           <!-- 탭 2: Gemini API 키 직접 입력 -->
           <div id="ai-auth-panel-apikey" class="hidden space-y-2">
             <div>
-              <div class="font-bold text-navy-900 mb-1.5">🔑 Gemini API 키 직접 입력</div>
+              <div class="font-bold text-navy-900 mb-2">🔑 Gemini API 키 직접 입력</div>
               <p class="text-slate-600">
                 Google AI Studio에서 발급받은 본인의 <strong>Gemini API 키</strong>를 입력해 오디오·문법 정밀 채점을 사용할 수 있습니다.<br>(브라우저 로컬에만 안전하게 보관됩니다)
               </p>
@@ -244,7 +244,7 @@
       </div>
 
       <!-- 모드 선택 2열 카드 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mt-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mt-5">
         <!-- 카드 1: 미니테스트 -->
         <div class="border-2 border-slate-200 hover:border-navy-800 rounded-2xl p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between bg-white hover:shadow-md">
           <div>
@@ -268,7 +268,7 @@
               </li>
             </ul>
           </div>
-          <button onclick="prepareTest('mini')" class="w-full py-3.5 px-5 bg-navy-800 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors shadow-sm cursor-pointer touch-manipulation">
+          <button onclick="prepareTest('mini')" class="w-full py-3.5 px-5 bg-navy-800 hover:bg-blue-700 text-white border-2 border-navy-800 hover:border-blue-700 text-sm sm:text-base font-semibold rounded-xl transition-colors shadow-sm cursor-pointer touch-manipulation">
             미니테스트 시작하기 →
           </button>
         </div>
@@ -296,7 +296,7 @@
               </li>
             </ul>
           </div>
-          <button onclick="prepareTest('full')" class="w-full py-3.5 px-5 bg-white hover:bg-slate-100 text-navy-800 border-2 border-navy-800 font-semibold rounded-xl transition-colors cursor-pointer touch-manipulation">
+          <button onclick="prepareTest('full')" class="w-full py-3.5 px-5 bg-white hover:bg-slate-100 text-navy-800 border-2 border-navy-800 text-sm sm:text-base font-semibold rounded-xl transition-colors cursor-pointer touch-manipulation">
             실전 풀테스트 시작하기 →
           </button>
         </div>
@@ -1087,14 +1087,15 @@
 
         return `
           <div class="relative overflow-hidden rounded-xl border border-slate-300 bg-slate-100 shadow-sm min-h-[240px] flex items-center justify-center">
+            <span id="${imgId}-placeholder" class="text-xs font-semibold text-slate-400">🖼️ 시험 사진을 불러오는 중...</span>
             <img
               id="${imgId}"
               src="${primaryUrl}"
               referrerpolicy="no-referrer"
               alt="TOEIC Speaking Part 2 Photo"
-              onload="if(window.generatedPart2ImageCache && window.generatedPart2ImageCache['${cacheKey}'] && this.src !== window.generatedPart2ImageCache['${cacheKey}']){this.src = window.generatedPart2ImageCache['${cacheKey}'];}"
+              onload="const ph=document.getElementById('${imgId}-placeholder');if(ph)ph.classList.add('hidden');this.classList.remove('hidden');if(window.generatedPart2ImageCache && window.generatedPart2ImageCache['${cacheKey}'] && this.src !== window.generatedPart2ImageCache['${cacheKey}']){this.src = window.generatedPart2ImageCache['${cacheKey}'];}"
               onerror="if(window.generatedPart2ImageCache && window.generatedPart2ImageCache['${cacheKey}']){this.src = window.generatedPart2ImageCache['${cacheKey}'];}else if(!this.dataset.step){this.dataset.step='1';this.src='${driveFallbackUrl}';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='${localJpgUrl}';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='${cdnRealPhotoUrl}';}"
-              class="w-full max-h-[420px] object-cover mx-auto block"
+              class="hidden w-full max-h-[420px] object-cover mx-auto"
             />
           </div>`;
       };
@@ -1596,7 +1597,6 @@
         if (hasValidGoogle) {
           connectedBar.classList.remove('hidden');
           loginBox.classList.add('hidden');
-          if (headerAnalyticsBtn) headerAnalyticsBtn.classList.remove('hidden');
           const nameEl = document.getElementById('google-user-name');
           const emailEl = document.getElementById('google-user-email');
           const avatarEl = document.getElementById('google-user-avatar');
@@ -1613,8 +1613,17 @@
         } else {
           connectedBar.classList.add('hidden');
           loginBox.classList.remove('hidden');
-          if (headerAnalyticsBtn) headerAnalyticsBtn.classList.add('hidden');
         }
+      }
+
+      if (headerAnalyticsBtn) {
+        let hasHistory = false;
+        try {
+          const hist = JSON.parse(localStorage.getItem(getCurrentHistoryStorageKey()) || '[]');
+          hasHistory = Array.isArray(hist) && hist.length > 0;
+        } catch (e) {}
+        if (hasHistory) headerAnalyticsBtn.classList.remove('hidden');
+        else headerAnalyticsBtn.classList.add('hidden');
       }
 
       if (badgeEl) {
@@ -2001,7 +2010,7 @@
       btnText.className = mode === 'text' ? activeCls : inactiveCls;
 
       if (mode === 'voice') {
-        badge.className = "text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-navy-900 text-white";
+        badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-navy-900 text-white";
         badge.textContent = "실제 음성 입력";
         detailBox.innerHTML = `
           <div class="font-bold text-navy-900 mb-2">🎙️ 실제 음성 입력 (실전 CBT 고사장 재현)</div>
@@ -2009,12 +2018,12 @@
             실제 시험과 동일하게 <strong>실시간 자막 숨김 · Part 3/4 질문 텍스트 블라인드(음성 출제) · 강제 카운트다운</strong>이 적용되며,<br>마이크 테스트 화면에서 <strong>고사장 주변 소음(ON/OFF)</strong>을 선택할 수 있습니다.
           </p>`;
       } else {
-        badge.className = "text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-emerald-700 text-white";
+        badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-700 text-white";
         badge.textContent = "텍스트 입력";
         detailBox.innerHTML = `
           <div class="font-bold text-navy-900 mb-2">⌨️ 텍스트 입력 모드 (키보드 · 기기 음성 받아쓰기 지원)</div>
           <p class="text-slate-600">
-            마이크 연결 없이 답변 시간 동안 영어 문장을 직접 글로 입력해 응시합니다.<br>소리 내어 말하기 어려운 장소에서도 키보드 타이핑이나 자판 내장 음성 받아쓰기로 간편하게 채점받을 수 있습니다.
+            <strong>마이크 연결 없이</strong> 답변 시간 동안 <strong>영어 문장을 직접 글로 입력</strong>해 응시합니다.<br>소리 내어 말하기 어려운 장소에서도 <strong>키보드 타이핑이나 자판 내장 음성 받아쓰기</strong>로 간편하게 채점받을 수 있습니다.
           </p>`;
       }
     }
