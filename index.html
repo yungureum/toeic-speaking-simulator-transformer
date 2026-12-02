@@ -182,13 +182,13 @@
             <div>
               <div class="font-bold text-navy-900 mb-2">🔐 Google 계정 원클릭 연동 (권장)</div>
               <p class="text-slate-600">
-                본인의 <strong>Google 계정으로 로그인</strong>하면 실제 녹음된 오디오를 Gemini AI가 직접 청취하여 <strong>발음·억양·강세·문법</strong>을 정밀 채점합니다.
+                본인의 <strong>Google 계정으로 로그인</strong>하면 실제 녹음된 오디오를 Gemini AI가 직접 청취하여 <strong>발음·억양·강세·문법</strong>을 정밀 채점합니다.<br>(계정별 누적 응시 기록 자동 저장 및 성적 분석 리포트도 함께 제공됩니다)
               </p>
             </div>
 
             <!-- 로그인 버튼 박스 -->
             <div id="google-user-login-box" class="pt-1 flex flex-wrap items-center gap-2.5">
-              <button type="button" onclick="signInWithGoogleGemini()" class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer">
+              <button type="button" onclick="signInWithGoogleGemini()" class="h-10 inline-flex items-center justify-center gap-2.5 px-4 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
                   <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
@@ -200,22 +200,24 @@
             </div>
 
             <!-- 로그인 완료 상태 표시 바 -->
-            <div id="google-user-connected-bar" class="hidden min-h-[44px] flex flex-wrap items-center justify-between gap-2 bg-emerald-50/60 border border-emerald-200 rounded-xl px-3.5 py-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <img id="google-user-avatar" src="" alt="프로필" class="w-7 h-7 rounded-full border border-slate-200 shrink-0 hidden" />
-                <div class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0" id="google-user-initial">G</div>
-                <div class="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <span id="google-user-name" class="text-xs sm:text-sm font-bold text-navy-900 truncate">Google 계정 연결됨</span>
-                  <span id="google-user-email" class="text-xs text-slate-500 truncate"></span>
+            <div id="google-user-connected-bar" class="hidden pt-1">
+              <div class="min-h-10 flex flex-wrap items-center justify-between gap-2 bg-emerald-50/60 border border-emerald-200 rounded-xl px-3.5 py-1.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img id="google-user-avatar" src="" alt="프로필" class="w-6 h-6 rounded-full border border-slate-200 shrink-0 hidden" />
+                  <div class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0" id="google-user-initial">G</div>
+                  <div class="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span id="google-user-name" class="text-xs sm:text-sm font-bold text-navy-900 truncate">Google 계정 연결됨</span>
+                    <span id="google-user-email" class="text-xs text-slate-500 truncate"></span>
+                  </div>
                 </div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="openAnalyticsReport()" class="px-3 py-1.5 bg-navy-800 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer">
-                  📊 내 성적 분석 리포트
-                </button>
-                <button type="button" onclick="signOutGoogleGemini()" class="px-3 py-1.5 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 text-xs font-semibold rounded-lg transition-colors cursor-pointer">
-                  로그아웃
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="openAnalyticsReport()" class="px-3 py-1 bg-navy-800 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer">
+                    📊 내 성적 분석 리포트
+                  </button>
+                  <button type="button" onclick="signOutGoogleGemini()" class="px-3 py-1 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+                    로그아웃
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -229,12 +231,12 @@
               </p>
             </div>
             <div class="flex flex-col sm:flex-row gap-2 pt-1">
-              <input type="password" id="gemini-api-key-input" placeholder="AIzaSy... 형태의 Gemini API 키를 입력하세요" class="flex-1 px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-navy-800 bg-white" />
+              <input type="password" id="gemini-api-key-input" placeholder="AIzaSy... 형태의 Gemini API 키를 입력하세요" class="h-10 flex-1 px-3.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-navy-800 bg-white" />
               <div class="flex gap-2 shrink-0">
-                <button type="button" onclick="saveGeminiApiKey()" class="px-4 py-2 bg-navy-800 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-xl transition-colors cursor-pointer">
+                <button type="button" onclick="saveGeminiApiKey()" class="h-10 px-4 bg-navy-800 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-xl transition-colors cursor-pointer">
                   저장하기
                 </button>
-                <button type="button" id="btn-clear-api-key" onclick="clearGeminiApiKey()" class="hidden px-3 py-2 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer">
+                <button type="button" id="btn-clear-api-key" onclick="clearGeminiApiKey()" class="hidden h-10 px-3 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer">
                   삭제
                 </button>
               </div>
